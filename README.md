@@ -1,71 +1,39 @@
-# Movie Finder 🎬
-## 📝 Movie Finder 
-### Це односторінковий веб-додаток для перегляду популярних фільмів, пошуку та додавання фільмів до обраного за допомогою The Movie Database (TMDB) API.
+# Movie Explorer
 
-## Функціонал 🌟
-1. **Популярні фільми:**
- - Головна сторінка відображає список популярних фільмів із динамічним підвантаженням.
-2. **Пошук фільмів:**
- - Інтерактивний пошук фільмів за назвою. Пошук відбувається не тільки за списком популярних, а загалом
-3. **Деталі фільму:**
- - Натисніть на картку фільму, щоб переглянути його деталі, такі як жанри, рік випуску, рейтинг, і отримати рекомендації подібних фільмів.
-4. **Oбране:**
- - Додавайте та видаляйте фільми зі списку обраного, який зберігається в localStorage для майбутнього перегляду.
-5. **Жанри фільмів:**
- - Для кожного фільму відображаються його жанри (назви, а не ID).
-6. **Рекомендації:**
- - На сторінці кожного фільму показуються рекомендації схожих стрічок.
-   
-## Технології 🛠️
- - React з використанням TypeScript для надійної типізації.
- - Vite для швидкої збірки та запуску.
- - Tailwind CSS для стильного і адаптивного дизайну.
- - Redux Toolkit для управління глобальним станом додатка, включаючи роботу з обраними фільмами.
- - Axios для виконання HTTP-запитів до TMDB API з простим обробленням відповідей і помилок.
- - TMDB API для отримання даних про фільми, пошуку та рекомендацій.
+A movie discovery app on top of the TMDB API: browse popular films, search the whole catalogue, open details with recommendations, and keep a favourites list.
 
-## Як запустити проєкт 🚀
+**[Live demo](https://movie-finder-alpha-lilac.vercel.app)**
 
-#### Встановлення Node і NPM
+![Movie Explorer screenshot](docs/screenshot.jpg)
 
-Цей проєкт залежить від Node.js та Node Package Manager (NPM). Перед тим як продовжити, завантажте та встановіть Node.js (разом із NPM) з https://nodejs.org/en/download.
+## Features
 
-Клонувати репозиторій:
+- Popular movies with infinite scroll
+- Search across all of TMDB, not just the loaded list, with debounced input
+- Movie details with genres, rating, release year and paginated recommendations
+- Favourites saved between visits, behind sign-in
+- Sign-up and log-in forms validated with Zod
+- Shareable URLs: the page number and search query live in the query string
+
+## Stack
+
+React 18 · TypeScript · Vite · Redux Toolkit · redux-persist · React Router · nuqs · React Hook Form · Zod · Axios · Tailwind CSS
+
+## How it works
+
+- **URL as state.** `nuqs` keeps `page`, `search` and `searchPage` in the query string, so a search result or a scroll position can be shared or restored on reload.
+- **Infinite scroll without a library.** A small `useIntersectionObserver` hook loads the next page when a sentinel enters the viewport, and new results are merged by movie id so pages never duplicate a card.
+- **Persisted slices.** Favourites and the session are persisted with `redux-persist`; routes are code-split with `React.lazy`.
+- **Demo auth.** Accounts are stored in `localStorage` to demonstrate protected routes and form validation. There is no backend, so this is not real authentication.
+
+## Run locally
+
 ```bash
-git clone https://github.com/NataliaMahera/test-task-movie-finder.git
-cd test-task-movie-finder
-```
-Встановити залежності:
-```bash
+git clone https://github.com/NataliaMahera/Movie-Explorer.git
+cd Movie-Explorer
 npm install
-```
-Налаштувати API ключ:
-
-Тестово залишила свій API ключ в .env.example
-
-Створити файл .env у кореневій папці.
-
-Додати свій API ключ із The Movie Database API:
-
-```bash
-cp .env.example .env
-# відкрийте .env та додайте свій API ключ у змінну 
-VITE_API_KEY=your_api_key_here
-```
-Запустити додаток для розробки:
-```bash
+cp .env.example .env   # set VITE_API_KEY to your TMDB API key
 npm run dev
 ```
-Live Demo 🌐
-Додаток доступний за цим посиланням: Movie Finder на Vercel [link](https://movie-finder-alpha-lilac.vercel.app).
 
-Посилання на TMDB API 📚
-TMDB API Документація https://developers.themoviedb.org/3
-
-Запити які використовувались:
-- https://developers.themoviedb.org/3/movies/get-popular-movies
-- https://developers.themoviedb.org/3/search/search-movies
-- https://developers.themoviedb.org/3/genres
-- https://developers.themoviedb.org/3/movies/get-movie-details
-- https://developers.themoviedb.org/3/movies/get-movie-recommendations
-
+Get a free API key at [themoviedb.org](https://www.themoviedb.org/settings/api).
