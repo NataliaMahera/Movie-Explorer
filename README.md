@@ -1,5 +1,7 @@
 # Movie Explorer
 
+[![CI](https://github.com/NataliaMahera/Movie-Explorer/actions/workflows/ci.yml/badge.svg)](https://github.com/NataliaMahera/Movie-Explorer/actions/workflows/ci.yml)
+
 A movie discovery app on top of the TMDB API: browse popular films, search the whole catalogue, open details with recommendations, and keep a favourites list.
 
 **[Live demo](https://movie-finder-alpha-lilac.vercel.app)**
@@ -17,7 +19,7 @@ A movie discovery app on top of the TMDB API: browse popular films, search the w
 
 ## Stack
 
-React 18 · TypeScript · Vite · Redux Toolkit · redux-persist · React Router · nuqs · React Hook Form · Zod · Axios · Tailwind CSS
+React 18 · TypeScript · Vite · Redux Toolkit · redux-persist · React Router · nuqs · React Hook Form · Zod · Axios · Tailwind CSS · Vitest
 
 ## How it works
 
@@ -35,5 +37,7 @@ npm install
 cp .env.example .env   # set VITE_API_KEY to your TMDB API key
 npm run dev
 ```
+
+Run the tests with `npm test`. CI runs lint, tests and a production build on every push.
 
 Get a free API key at [themoviedb.org](https://www.themoviedb.org/settings/api).
